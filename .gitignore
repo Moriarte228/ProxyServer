@@ -1,0 +1,71 @@
+# Скомпилированные объектные файлы и библиотеки
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.mod
+*.smod
+*.lai
+*.la
+*.a
+*.lib
+
+# Исполняемые файлы и отладочная информация
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Директории сборки (CMake, Meson, Ninja и др.)
+build/
+cmake-build-*/
+out/
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+
+# Кэш и служебные файлы CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# Менеджеры пакетов (vcpkg, Conan)
+vcpkg_installed/
+conaninfo.txt
+conanbuildinfo.*
+graph_info.json
+
+# Настройки IDE и редакторов (CLion, Visual Studio, VS Code)
+.idea/
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# Системные файлы (macOS, Windows, Linux)
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+./idea
