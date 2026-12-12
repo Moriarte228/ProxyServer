@@ -4,20 +4,36 @@
 
 #ifndef PROXYYOUTUBESERVER_CLIENTSOCKET_H
 #define PROXYYOUTUBESERVER_CLIENTSOCKET_H
+#include <optional>
+
 #include "ServerSocket.h"
 #include "UnifiedFD.h"
+#include "RingBuffer.h"
 
+enum class IoStatus {
+    Ok,          // Данные успешно прочитаны/записаны
+    Closed,      // Сокет закрыт (EOF)
+    WouldBlock,  // Данных пока нет (EAGAIN / EINTR)
+    BufferFull,   // В буфере нет свободного места (или нечего отправлять)
+    BufferEmpty
+};
 
 class ClientSocket {
 private:
     sockaddr_in client_addr;
     UnifiedFD client_fd;
-    char buffer[4096];
+
+    ClientSocket(sockaddr_in client_addr, int client_fd);
+
+    ClientSocket(const ClientSocket&) = delete;
+    ClientSocket& operator=(const ClientSocket&) = delete;
 public:
-    ClientSocket(const ServerSocket& server_socket);
-    std::string readResponse();
-    void send_response(std::string response);
-    ~ClientSocket();
+    ClientSocket(ClientSocket &&socket) noexcept = default;
+    ClientSocket &operator=(ClientSocket &&socket) noexcept = default;
+
+    static std::optional<ClientSocket> acceptFrom(const ServerSocket& server_socket);
+    IoStatus readFromNetIntoBuffer(RingBuffer& buffer);
+    IoStatus writeInNetFromBuffer(RingBuffer& buffer);
 };
 
 

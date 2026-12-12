@@ -12,10 +12,12 @@ private:
     UnifiedFD(UnifiedFD &) = delete;
     void operator=(UnifiedFD &) = delete;
 public:
+    UnifiedFD(UnifiedFD&& other) noexcept;
+    UnifiedFD& operator=(UnifiedFD&& other) noexcept;
     UnifiedFD(int fd);
     ~UnifiedFD();
     int getFd() const;
-    void operator=(UnifiedFD &&);
+    void operator=(UnifiedFD &&) noexcept;
 };
 
 

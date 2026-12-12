@@ -6,8 +6,13 @@
 #include <unistd.h>
 #include <utility>
 
-void UnifiedFD::operator=(UnifiedFD &&old) {
+UnifiedFD::UnifiedFD(UnifiedFD &&other) noexcept {
+    this->fd = std::exchange(other.fd, -1);
+}
+
+UnifiedFD &UnifiedFD::operator=(UnifiedFD &&old) noexcept {
     fd = std::exchange(old.fd, -1);
+    return *this;
 }
 
 UnifiedFD::UnifiedFD(int fd): fd(fd){}
