@@ -20,10 +20,10 @@ enum class IoStatus {
 
 class ClientSocket {
 private:
-    sockaddr_in client_addr;
     UnifiedFD client_fd;
 
-    ClientSocket(sockaddr_in client_addr, int client_fd);
+    ClientSocket(int client_fd);
+    ClientSocket(UnifiedFD client_fd);
 
     ClientSocket(const ClientSocket&) = delete;
     ClientSocket& operator=(const ClientSocket&) = delete;
@@ -32,6 +32,7 @@ public:
     ClientSocket &operator=(ClientSocket &&socket) noexcept = default;
 
     static std::optional<ClientSocket> acceptFrom(const ServerSocket& server_socket);
+    static std::optional<ClientSocket> connectTo(std::string_view host, uint16_t port);
     IoStatus readFromNetIntoBuffer(RingBuffer& buffer);
     IoStatus writeInNetFromBuffer(RingBuffer& buffer);
 };
