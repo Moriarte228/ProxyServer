@@ -9,6 +9,7 @@
 #include <sys/uio.h>
 
 class ClientSocket;
+class ProxySession;
 
 class RingBuffer {
 private:
@@ -24,6 +25,7 @@ public:
     class AccessKeyToBuffer {
         friend class RingBuffer;
         friend class ClientSocket;
+        friend class ProxySession;
         AccessKeyToBuffer() = default;
     };
 

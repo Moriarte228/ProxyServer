@@ -35,6 +35,7 @@ public:
     static std::optional<ClientSocket> connectTo(std::string_view host, uint16_t port);
     IoStatus readFromNetIntoBuffer(RingBuffer& buffer);
     IoStatus writeInNetFromBuffer(RingBuffer& buffer);
+    int getFd() const noexcept;
 };
 
 

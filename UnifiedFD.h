@@ -17,7 +17,6 @@ public:
     UnifiedFD(int fd);
     ~UnifiedFD();
     int getFd() const;
-    void operator=(UnifiedFD &&) noexcept;
 };
 
 

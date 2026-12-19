@@ -17,7 +17,9 @@ add_executable(ProxyYoutubeServer main.cpp
         RingBuffer.h
         IProxyFilter.h
         BlockConnectFilter.cpp
-        BlockConnectFilter.h)
+        BlockConnectFilter.h
+        ProxySession.cpp
+        ProxySession.h)
 
 target_link_libraries(ProxyYoutubeServer PRIVATE Boost::headers)
 target_link_libraries(ProxyYoutubeServer PRIVATE Threads::Threads)

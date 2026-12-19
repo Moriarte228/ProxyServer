@@ -93,3 +93,7 @@ IoStatus ClientSocket::writeInNetFromBuffer(RingBuffer &buffer){
     return IoStatus::Ok;
 }
 
+int ClientSocket::getFd() const noexcept {
+    return client_fd.getFd();
+}
+
